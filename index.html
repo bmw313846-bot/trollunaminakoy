@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>trollunaminakoy</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+    }
+
+    /* Üst panel */
+    .panel {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.08);
+      padding: 12px 18px;
+      border-radius: 14px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      backdrop-filter: blur(8px);
+      font-size: 16px;
+      z-index: 9999;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    #msg {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 22px;
+      opacity: 0.95;
+      text-align: center;
+      width: 92%;
+      z-index: 9999;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0.6;
+      font-size: 14px;
+      text-align: center;
+      width: 90%;
+      z-index: 9999;
+    }
+
+    /* Butonlar */
+    .btn {
+      position: absolute;
+      padding: 14px 20px;
+      font-size: 18px;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      background: #ff2d55;
+      color: white;
+      transition: transform 0.08s ease;
+      user-select: none;
+      z-index: 50;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    .btn:active { transform: scale(0.95); }
+
+    /* 3 köşe video */
+    .cornerVideo {
+      position: fixed;
+      width: 140px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 14px;
+      opacity: 0.92;
+      z-index: 20;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    /* Köşeler */
+    #v1 { top: 10px; left: 10px; }
+    #v2 { top: 10px; right: 10px; }
+    #v3 { bottom: 10px; left: 10px; }
+
+    /* Mavi ekran troll */
+    #blueScreen {
+      position: fixed;
+      inset: 0;
+      background: #0b3dff;
+      display: none;
+      z-index: 999999;
+      padding: 28px;
+      color: white;
+      font-family: Consolas, monospace;
+    }
+
+    #blueScreen h1 {
+      margin: 0 0 10px 0;
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    #blueScreen p {
+      font-size: 18px;
+      line-height: 1.5;
+      max-width: 900px;
+      opacity: 0.95;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 3 Köşe Video -->
+  <video id="v1" class="cornerVideo" autoplay muted loop playsinline>
+    <source src="ssstik.io_1769809560419.mp4" type="video/mp4">
+  </video>
+
+  <video id="v2" class="cornerVideo" autoplay muted loop playsinline>
+    <source src="VID-20260203-WA0000.mp4" type="video/mp4">
+  </video>
+
+  <video id="v3" class="cornerVideo" autoplay muted loop playsinline>
+    <source src="VID-20260203-WA0001.mp4" type="video/mp4">
+  </video>
+
+  <!-- Üst panel -->
+  <div class="panel">
+    <div>🏆 Puan: <b id="score">0</b></div>
+    <div>😵 Kaçış: <b id="escape">0</b></div>
+    <div>🎯 Hedef: <b id="target">10</b></div>
+  </div>
+
+  <div id="msg">😈 4 butondan 1’i gerçek… bulabilirsen!</div>
+
+  <div class="hint">
+    İpucu: Sahte butonlar seni daha çok sinirlendirir 😄
+  </div>
+
+  <!-- 4 saniyelik mavi ekran -->
+  <div id="blueScreen">
+    <h1>:(</h1>
+    <p>
+      Your PC ran into a problem and needs to restart.<br>
+      We're just collecting some error info, and then we'll restart for you.
+    </p>
+    <p>
+      Stop code: <b>TROLL_UNAMINAKOY</b><br>
+      What failed: <b>skill_issue.sys</b>
+    </p>
+    <p>
+      %99 tamamlandı... (şaka şaka 😈)
+    </p>
+  </div>
+
+  <script>
+    let score = 0;
+    let escape = 0;
+    const hedef = 10;
+
+    const scoreEl = document.getElementById("score");
+    const escapeEl = document.getElementById("escape");
+    document.getElementById("target").innerText = hedef;
+
+    const msg = document.getElementById("msg");
+    const blueScreen = document.getElementById("blueScreen");
+
+    // Sayfa açılınca 4 saniyelik mavi ekran troll
+    setTimeout(() => {
+      blueScreen.style.display = "block";
+      setTimeout(() => {
+        blueScreen.style.display = "none";
+      }, 4000);
+    }, 900);
+
+    // Ses (dosyasız)
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    function bip(freq = 500, time = 0.06) {
+      try {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.frequency.value = freq;
+        o.type = "square";
+        o.connect(g);
+        g.connect(ctx.destination);
+        g.gain.value = 0.03;
+        o.start();
+        setTimeout(() => o.stop(), time * 1000);
+      } catch(e) {}
+    }
+
+    const trollMesajlar = [
+      "🤡 Yanlış buton bro!",
+      "😂 Sahteye bastın!",
+      "😈 Gerçeği bulamazsın!",
+      "🧠 IQ testi: Kaldın.",
+      "🐢 Refleksler yandı.",
+      "🎮 Skill issue!",
+      "💀 Buton seni oynatıyor."
+    ];
+
+    const kacMesajlar = [
+      "🚀 Kaçıyorum!",
+      "😎 Yaklaşma!",
+      "🐢 Çok yavaşsın!",
+      "🤏 Az daha… şaka!",
+      "😈 Yakalayamazsın!"
+    ];
+
+    // 4 buton üret (1 gerçek + 3 sahte)
+    const butonlar = [];
+    const gercekIndex = Math.floor(Math.random() * 4);
+
+    for (let i = 0; i < 4; i++) {
+      const b = document.createElement("button");
+      b.className = "btn";
+      b.innerText = (i === gercekIndex) ? "BAS (GERÇEK)" : "BAS";
+      document.body.appendChild(b);
+      butonlar.push(b);
+    }
+
+    function randomKonum(buton) {
+      const maxX = window.innerWidth - buton.offsetWidth;
+      const maxY = window.innerHeight - buton.offsetHeight;
+
+      const x = Math.floor(Math.random() * maxX);
+      const y = Math.floor(Math.random() * maxY);
+
+      buton.style.left = x + "px";
+      buton.style.top = y + "px";
+    }
+
+    function hepsiniDagit() {
+      butonlar.forEach(b => randomKonum(b));
+    }
+
+    function kac(buton) {
+      escape++;
+      escapeEl.innerText = escape;
+
+      randomKonum(buton);
+      msg.innerText = kacMesajlar[Math.floor(Math.random() * kacMesajlar.length)];
+      bip(200 + Math.random() * 800, 0.05);
+    }
+
+    // Başlangıç
+    setTimeout(() => {
+      hepsiniDagit();
+    }, 200);
+
+    // Sahte butonlar: tıklayınca troll + tüm butonlar yer değiştirir
+    butonlar.forEach((b, index) => {
+      if (index !== gercekIndex) {
+        b.addEventListener("click", () => {
+          msg.innerText = trollMesajlar[Math.floor(Math.random() * trollMesajlar.length)];
+          bip(150, 0.07);
+          hepsiniDagit();
+        });
+
+        // Sahte butonlar da kaçsın
+        b.addEventListener("mouseenter", () => kac(b));
+        b.addEventListener("touchstart", () => kac(b));
+      }
+    });
+
+    // Gerçek buton: puan verir ama o da kaçıyor
+    const gercekButon = butonlar[gercekIndex];
+
+    gercekButon.addEventListener("mouseenter", () => kac(gercekButon));
+    gercekButon.addEventListener("touchstart", () => kac(gercekButon));
+
+    gercekButon.addEventListener("click", () => {
+      score++;
+      scoreEl.innerText = score;
+      bip(900, 0.08);
+
+      if (score >= hedef) {
+        msg.innerText = "🏆 TAMAMDIR! Gerçek butonu yendin. SAYGI!";
+        gercekButon.innerText = "TESLİM 😭";
+        gercekButon.style.background = "lime";
+        gercekButon.style.color = "black";
+
+        // Oyun bitsin: herkes sabitlensin
+        butonlar.forEach(b => {
+          b.style.cursor = "default";
+          b.replaceWith(b.cloneNode(true)); // eventleri siler
+        });
+      } else {
+        msg.innerText = `🎉 GERÇEK! +1 puan (Kalan: ${hedef - score})`;
+        setTimeout(() => hepsiniDagit(), 200);
+      }
+    });
+
+    // Resize olunca kaybolmasın
+    window.addEventListener("resize", hepsiniDagit);
+  </script>
+
+</body>
+</html>
